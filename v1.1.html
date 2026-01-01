@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>逍遥修仙传</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c1a2d 0%, #1a3a5f 100%);
+            color: #e6e6e6;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 20px;
+        }
+        
+        header {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #4a90e2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #ffd700;
+            font-size: 2.8rem;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        
+        .subtitle {
+            color: #a3d5ff;
+            font-size: 1.2rem;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .panel {
+            background: rgba(30, 40, 60, 0.85);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #3a506b;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .panel h2 {
+            color: #4fc3f7;
+            border-bottom: 2px solid #4fc3f7;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #2d3746 0%, #3a4556 100%);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #ff9800;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            padding: 5px 0;
+            border-bottom: 1px dashed #4a5568;
+        }
+        
+        .stat-name {
+            color: #cbd5e0;
+        }
+        
+        .stat-value {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        
+        .button {
+            background: linear-gradient(90deg, #2b6cb0 0%, #4299e1 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(66, 153, 225, 0.4);
+        }
+        
+        .button-danger {
+            background: linear-gradient(90deg, #c53030 0%, #f56565 100%);
+        }
+        
+        .button-success {
+            background: linear-gradient(90deg, #38a169 0%, #48bb78 100%);
+        }
+        
+        .button-warning {
+            background: linear-gradient(90deg, #d69e2e 0%, #f6e05e 100%);
+        }
+        
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .input-field {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #4a5568;
+            background: #2d3748;
+            color: white;
+            font-size: 1rem;
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+        }
+        
+        .log {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.9rem;
+            border: 1px solid #4a5568;
+            margin-top: 15px;
+        }
+        
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        .log-info {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .log-success {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 4px solid #22c55e;
+        }
+        
+        .log-warning {
+            background: rgba(234, 179, 8, 0.1);
+            border-left: 4px solid #eab308;
+        }
+        
+        .log-error {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+        }
+        
+        .shop-item, .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: rgba(45, 55, 72, 0.7);
+            border-radius: 8px;
+            border: 1px solid #4a5568;
+            transition: all 0.2s ease;
+        }
+        
+        .shop-item:hover, .item:hover {
+            background: rgba(66, 153, 225, 0.1);
+            border-color: #4299e1;
+        }
+        
+        .item-name {
+            color: #e2e8f0;
+            font-weight: bold;
+        }
+        
+        .item-price {
+            color: #f6e05e;
+        }
+        
+        .item-effect {
+            color: #81e6d9;
+            font-size: 0.9rem;
+        }
+        
+        .item-owned {
+            color: #68d391;
+            font-weight: bold;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #4a5568;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            background: #2d3748;
+            border: none;
+            color: #cbd5e0;
+            font-weight: bold;
+            border-radius: 8px 8px 0 0;
+            margin-right: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            background: #4a5568;
+            color: white;
+            border-bottom: 3px solid #4299e1;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background: #2d3748;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4c51bf 0%, #667eea 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            line-height: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .developer-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #8b5cf6 0%, #a78bfa 100%);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+        
+        .hidden-realm {
+            color: #f472b6;
+            text-shadow: 0 0 5px rgba(244, 114, 182, 0.5);
+        }
+        
+        .enemy {
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid #fca5a5;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .enemy-name {
+            color: #fca5a5;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .enemy-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .difficulty-selector {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .difficulty-btn {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background: #2d3748;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .difficulty-btn.active {
+            border-color: #4299e1;
+            background: rgba(66, 153, 225, 0.2);
+        }
+        
+        .easy { border-left: 4px solid #22c55e; }
+        .medium { border-left: 4px solid #eab308; }
+        .hard { border-left: 4px solid #f97316; }
+        .extreme { border-left: 4px solid #ef4444; }
+        
+        footer {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            color: #a0aec0;
+            font-size: 0.9rem;
+            border-top: 1px solid #4a5568;
+        }
+        
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>逍遥修仙传</h1>
+            <p class="subtitle">炼气化神，渡劫成仙，探寻无上大道</p>
+        </header>
+        
+        <main class="main-content">
+            <div class="panel">
+                <h2>游戏控制 <span id="developerBadge" style="display:none;" class="developer-badge">开发者模式</span></h2>
+                
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('cultivation')">修炼</div>
+                    <div class="tab" onclick="switchTab('battle')">对战</div>
+                    <div class="tab" onclick="switchTab('shop')">法宝商店</div>
+                    <div class="tab" onclick="switchTab('items')">物品</div>
+                    <div class="tab" onclick="switchTab('tools')">工具</div>
+                </div>
+                
+                <div id="cultivation" class="tab-content active">
+                    <div class="flex-between">
+                        <div>
+                            <h3>当前境界: <span id="currentRealm">炼气期</span> - <span id="currentSubRealm">初期</span></h3>
+                            <p>修为: <span id="currentCultivation">0</span>/<span id="cultivationNeeded">100</span></p>
+                        </div>
+                        <button class="button button-success" onclick="cultivate()">修炼</button>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="cultivationBar" style="width: 0%"></div>
+                        <div class="progress-text" id="cultivationText">0%</div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="button" onclick="attemptBreakthrough()">尝试突破</button>
+                        <button class="button button-warning" onclick="useCultivationItem()">使用修炼丹药</button>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4>修改角色名称</h4>
+                        <input type="text" id="playerNameInput" class="input-field" placeholder="输入新角色名称" value="逍遥子">
+                        <button class="button" onclick="changePlayerName()">修改名称</button>
+                    </div>
+                    
+                    <div style="margin-top: 20px; background: rgba(139, 92, 246, 0.1); padding: 15px; border-radius: 8px; border: 1px solid #8b5cf6;">
+                        <h4 class="hidden-realm">隐藏功能: 开发者模式</h4>
+                        <p style="color: #cbd5e0; font-size: 0.9rem; margin-bottom: 10px;">输入特定密钥激活开发者模式</p>
+                        <input type="text" id="devCodeInput" class="input-field" placeholder="输入开发者密钥">
+                        <button class="button" onclick="activateDevMode()">激活开发者模式</button>
+                    </div>
+                </div>
+                
+                <div id="battle" class="tab-content">
+                    <h3>选择对战难度</h3>
+                    <div class="difficulty-selector">
+                        <div class="difficulty-btn easy active" onclick="selectDifficulty('easy')">简单</div>
+                        <div class="difficulty-btn medium" onclick="selectDifficulty('medium')">中等</div>
+                        <div class="difficulty-btn hard" onclick="selectDifficulty('hard')">困难</div>
+                        <div class="difficulty-btn extreme" onclick="selectDifficulty('extreme')">极难</div>
+                    </div>
+                    
+                    <div class="enemy" id="currentEnemy">
+                        <div class="enemy-name">炼气期敌人</div>
+                        <p>修为: 50 | 血量: 100 | 攻击: 10</p>
+                        <div class="enemy-stats">
+                            <span>掉落修为: 10-20</span>
+                            <span>掉落灵石: 5-15</span>
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="button button-danger" onclick="battle()">开始对战</button>
+                        <button class="button button-warning" onclick="battlePlayer()">对战玩家</button>
+                        <button class="button button-success" onclick="sweepEnemies()">一键扫荡</button>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4>对战玩家</h4>
+                        <input type="text" id="playerBattleInput" class="input-field" placeholder="输入玩家ID进行对战">
+                        <button class="button" onclick="battleSpecificPlayer()">挑战该玩家</button>
+                    </div>
+                </div>
+                
+                <div id="shop" class="tab-content">
+                    <h3>法宝商店 (拥有灵石: <span id="spiritStones">100</span>)</h3>
+                    <div id="shopItems" class="shop-items">
+                        <!-- 商店物品将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <div id="items" class="tab-content">
+                    <h3>物品背包</h3>
+                    <div id="playerItems" class="player-items">
+                        <!-- 玩家物品将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <div id="tools" class="tab-content">
+                    <h3>修仙工具</h3>
+                    <div class="button-group">
+                        <button class="button" onclick="cultivateAuto(5)">自动修炼5分钟</button>
+                        <button class="button" onclick="cultivateAuto(30)">自动修炼30分钟</button>
+                        <button class="button" onclick="cultivateAuto(60)">自动修炼1小时</button>
+                        <button class="button button-warning" onclick="stopAutoCultivate()">停止自动修炼</button>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4>境界说明</h4>
+                        <p style="font-size: 0.9rem; color: #cbd5e0;">
+                            修仙境界: 炼气期 → 筑基期 → 金丹期 → 元婴期 → 化神期 → 炼虚期 → 合体期 → 大乘期 → 渡劫期 → 成神期 → 混沌期 → 星辰·辉神<br>
+                            每个境界分为: 初期 → 中期 → 后期 → 巅峰
+                        </p>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4>游戏说明</h4>
+                        <p style="font-size: 0.9rem; color: #cbd5e0;">
+                            1. 战斗失败会掉落两小层修为<br>
+                            2. 境界越高，血量增加越多<br>
+                            3. 修为到达突破点才能尝试突破<br>
+                            4. 一键扫荡功能可快速击败低难度敌人<br>
+                            5. 开发者模式需输入特定密钥激活
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="log" id="gameLog">
+                    <div class="log-entry log-info">欢迎来到逍遥修仙传！开始你的修仙之旅吧！</div>
+                </div>
+            </div>
+        </main>
+        
+        <aside class="sidebar">
+            <div class="panel stat-card">
+                <h2>角色状态</h2>
+                <div class="stat-row">
+                    <span class="stat-name">角色名:</span>
+                    <span class="stat-value" id="playerNameStat">逍遥子</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-name">境界:</span>
+                    <span class="stat-value" id="realmStat">炼气期 - 初期</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-name">修为:</span>
+                    <span class="stat-value" id="cultivationStat">0/100</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-name">血量:</span>
+                    <span class="stat-value" id="hpStat">100/100</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-name">攻击力:</span>
+                    <span class="stat-value" id="attackStat">10</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-name">防御力:</span>
+                    <span class="stat-value" id="defenseStat">5</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-name">灵石:</span>
+                    <span class="stat-value" id="spiritStoneStat">100</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-name">法宝数量:</span>
+                    <span class="stat-value" id="treasureStat">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-name">物品数量:</span>
+                    <span class="stat-value" id="itemStat">3</span>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <h2>境界提升</h2>
+                <p style="margin-bottom: 10px; color: #cbd5e0;">每次境界突破都会大幅提升属性</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="realmProgressBar" style="width: 0%"></div>
+                    <div class="progress-text" id="realmProgressText">炼气期 0/4</div>
+                </div>
+                <div style="margin-top: 15px;">
+                    <p style="color: #81e6d9; font-size: 0.9rem;">下一个境界: <span id="nextRealm">筑基期</span></p>
+                    <p style="color: #f6e05e; font-size: 0.9rem;">突破所需修为: <span id="breakthroughNeeded">100</span></p>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <h2>快速操作</h2>
+                <div class="button-group">
+                    <button class="button" onclick="cultivate()">修炼</button>
+                    <button class="button" onclick="battle()">对战</button>
+                    <button class="button" onclick="heal()">恢复血量</button>
+                    <button class="button" onclick="claimDailyReward()">领取每日奖励</button>
+                </div>
+            </div>
+        </aside>
+        
+        <footer>
+            <p>逍遥修仙传 v1.0 | 本游戏为修仙模拟游戏，所有内容均为虚拟</p>
+        </footer>
+    </div>
+
+    <script>
+        // 游戏状态对象
+        const gameState = {
+            playerName: "逍遥子",
+            realm: "炼气期",
+            subRealm: "初期",
+            cultivation: 0,
+            maxCultivation: 100,
+            hp: 100,
+            maxHp: 100,
+            attack: 10,
+            defense: 5,
+            spiritStones: 100,
+            treasures: [],
+            items: [
+                { id: 1, name: "小还丹", effect: "恢复30点血量", owned: 3 },
+                { id: 2, name: "修为丹", effect: "增加20点修为", owned: 2 },
+                { id: 3, name: "筑基丹", effect: "突破筑基期成功率+20%", owned: 1 }
+            ],
+            difficulty: "easy",
+            isDeveloper: false,
+            autoCultivateInterval: null,
+            realms: [
+                "炼气期", "筑基期", "金丹期", "元婴期", 
+                "化神期", "炼虚期", "合体期", "大乘期", 
+                "渡劫期", "成神期", "混沌期", "星辰·辉神"
+            ],
+            subRealms: ["初期", "中期", "后期", "巅峰"],
+            realmIndex: 0,
+            subRealmIndex: 0
+        };
+
+        // 商店物品数据
+        const shopItems = [
+            { id: 1, name: "青锋剑", price: 50, effect: "攻击+5", type: "weapon" },
+            { id: 2, name: "玄铁盾", price: 40, effect: "防御+5", type: "armor" },
+            { id: 3, name: "聚灵丹", price: 20, effect: "修为获取+10%", type: "potion" },
+            { id: 4, name: "回春散", price: 30, effect: "每秒恢复5点血量", type: "potion" },
+            { id: 5, name: "御风符", price: 60, effect: "闪避率+15%", type: "artifact" },
+            { id: 6, name: "天雷珠", price: 100, effect: "攻击时附带雷击", type: "weapon" },
+            { id: 7, name: "隐身斗篷", price: 150, effect: "战斗开始时隐身1回合", type: "armor" },
+            { id: 8, name: "乾坤袋", price: 200, effect: "物品栏+10", type: "artifact" }
+        ];
+
+        // 敌人数据
+        const enemies = {
+            easy: [
+                { name: "炼气期敌人", cultivation: 50, hp: 100, attack: 10, defense: 3, rewardMin: 10, rewardMax: 20, stones: 15 },
+                { name: "炼气期精英", cultivation: 80, hp: 150, attack: 15, defense: 5, rewardMin: 15, rewardMax: 25, stones: 20 }
+            ],
+            medium: [
+                { name: "筑基期敌人", cultivation: 120, hp: 200, attack: 20, defense: 8, rewardMin: 20, rewardMax: 30, stones: 30 },
+                { name: "筑基期精英", cultivation: 150, hp: 250, attack: 25, defense: 10, rewardMin: 25, rewardMax: 35, stones: 40 }
+            ],
+            hard: [
+                { name: "金丹期敌人", cultivation: 200, hp: 350, attack: 35, defense: 15, rewardMin: 30, rewardMax: 40, stones: 60 },
+                { name: "金丹期精英", cultivation: 250, hp: 400, attack: 40, defense: 18, rewardMin: 35, rewardMax: 45, stones: 75 }
+            ],
+            extreme: [
+                { name: "元婴期敌人", cultivation: 350, hp: 600, attack: 60, defense: 25, rewardMin: 50, rewardMax: 70, stones: 120 },
+                { name: "元婴期精英", cultivation: 450, hp: 800, attack: 75, defense: 30, rewardMin: 60, rewardMax: 80, stones: 150 }
+            ]
+        };
+
+        // 游戏日志函数
+        function addLog(message, type = "info") {
+            const logElement = document.getElementById("gameLog");
+            const logEntry = document.createElement("div");
+            logEntry.className = `log-entry log-${type}`;
+            logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logElement.appendChild(logEntry);
+            logElement.scrollTop = logElement.scrollHeight;
+            
+            // 限制日志数量
+            if (logElement.children.length > 20) {
+                logElement.removeChild(logElement.firstChild);
+            }
+        }
+
+        // 更新状态显示
+        function updateStats() {
+            document.getElementById("playerNameStat").textContent = gameState.playerName;
+            document.getElementById("realmStat").textContent = `${gameState.realm} - ${gameState.subRealm}`;
+            document.getElementById("cultivationStat").textContent = `${gameState.cultivation}/${gameState.maxCultivation}`;
+            document.getElementById("hpStat").textContent = `${gameState.hp}/${gameState.maxHp}`;
+            document.getElementById("attackStat").textContent = gameState.attack;
+            document.getElementById("defenseStat").textContent = gameState.defense;
+            document.getElementById("spiritStoneStat").textContent = gameState.spiritStones;
+            document.getElementById("treasureStat").textContent = gameState.treasures.length;
+            document.getElementById("itemStat").textContent = gameState.items.reduce((sum, item) => sum + item.owned, 0);
+            
+            document.getElementById("currentRealm").textContent = gameState.realm;
+            document.getElementById("currentSubRealm").textContent = gameState.subRealm;
+            document.getElementById("currentCultivation").textContent = gameState.cultivation;
+            document.getElementById("cultivationNeeded").textContent = gameState.maxCultivation;
+            
+            const cultivationPercent = Math.min(100, (gameState.cultivation / gameState.maxCultivation) * 100);
+            document.getElementById("cultivationBar").style.width = `${cultivationPercent}%`;
+            document.getElementById("cultivationText").textContent = `${cultivationPercent.toFixed(1)}%`;
+            
+            const realmProgress = (gameState.realmIndex * 4 + gameState.subRealmIndex) / (gameState.realms.length * 4) * 100;
+            document.getElementById("realmProgressBar").style.width = `${realmProgress}%`;
+            document.getElementById("realmProgressText").textContent = `${gameState.realm} ${gameState.subRealmIndex + 1}/4`;
+            
+            const nextRealmIndex = gameState.realmIndex + (gameState.subRealmIndex === 3 ? 1 : 0);
+            document.getElementById("nextRealm").textContent = nextRealmIndex < gameState.realms.length ? gameState.realms[nextRealmIndex] : "最高境界";
+            document.getElementById("breakthroughNeeded").textContent = gameState.maxCultivation;
+            
+            document.getElementById("spiritStones").textContent = gameState.spiritStones;
+        }
+
+        // 切换标签页
+        function switchTab(tabName) {
+            document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+            document.querySelectorAll(".tab-content").forEach(content => content.classList.remove("active"));
+            
+            event.target.classList.add("active");
+            document.getElementById(tabName).classList.add("active");
+            
+            if (tabName === "shop") {
+                loadShopItems();
+            } else if (tabName === "items") {
+                loadPlayerItems();
+            }
+        }
+
+        // 加载商店物品
+        function loadShopItems() {
+            const shopContainer = document.getElementById("shopItems");
+            shopContainer.innerHTML = "";
+            
+            shopItems.forEach(item => {
+                const itemElement = document.createElement("div");
+                itemElement.className = "shop-item";
+                itemElement.innerHTML = `
+                    <div>
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-effect">${item.effect}</div>
+                    </div>
+                    <div>
+                        <span class="item-price">${item.price}灵石</span>
+                        <button class="button" onclick="buyItem(${item.id})" style="margin-left: 10px;">购买</button>
+                    </div>
+                `;
+                shopContainer.appendChild(itemElement);
+            });
+        }
+
+        // 加载玩家物品
+        function loadPlayerItems() {
+            const itemsContainer = document.getElementById("playerItems");
+            itemsContainer.innerHTML = "";
+            
+            gameState.items.forEach(item => {
+                if (item.owned > 0) {
+                    const itemElement = document.createElement("div");
+                    itemElement.className = "item";
+                    itemElement.innerHTML = `
+                        <div>
+                            <div class="item-name">${item.name} <span class="item-owned">x${item.owned}</span></div>
+                            <div class="item-effect">${item.effect}</div>
+                        </div>
+                        <div>
+                            <button class="button" onclick="useItem(${item.id})">使用</button>
+                        </div>
+                    `;
+                    itemsContainer.appendChild(itemElement);
+                }
+            });
+        }
+
+        // 购买物品
+        function buyItem(itemId) {
+            const item = shopItems.find(i => i.id === itemId);
+            if (!item) return;
+            
+            if (gameState.spiritStones >= item.price) {
+                gameState.spiritStones -= item.price;
+                gameState.treasures.push({...item});
+                addLog(`成功购买 ${item.name}，花费 ${item.price}灵石`, "success");
+                updateStats();
+            } else {
+                addLog("灵石不足，无法购买", "error");
+            }
+        }
+
+        // 使用物品
+        function useItem(itemId) {
+            const item = gameState.items.find(i => i.id === itemId);
+            if (!item || item.owned <= 0) return;
+            
+            item.owned--;
+            
+            switch(itemId) {
+                case 1: // 小还丹
+                    gameState.hp = Math.min(gameState.maxHp, gameState.hp + 30);
+                    addLog(`使用了小还丹，恢复了30点血量`, "success");
+                    break;
+                case 2: // 修为丹
+                    const cultivationGain = 20;
+                    gameState.cultivation = Math.min(gameState.maxCultivation, gameState.cultivation + cultivationGain);
+                    addLog(`使用了修为丹，获得了${cultivationGain}点修为`, "success");
+                    break;
+                case 3: // 筑基丹
+                    addLog("筑基丹已保存，突破筑基期时自动使用", "info");
+                    break;
+            }
+            
+            updateStats();
+            loadPlayerItems();
+        }
+
+        // 修炼函数
+        function cultivate() {
+            if (gameState.hp <= 0) {
+                addLog("血量不足，无法修炼", "error");
+                return;
+            }
+            
+            const baseGain = 5;
+            let cultivationGain = baseGain;
+            
+            // 根据境界和难度调整修为获取
+            cultivationGain += gameState.realmIndex * 2;
+            
+            // 检查是否有增加修为的法宝
+            const cultivationTreasure = gameState.treasures.find(t => t.effect.includes("修为获取"));
+            if (cultivationTreasure) {
+                cultivationGain = Math.floor(cultivationGain * 1.1);
+            }
+            
+            gameState.cultivation = Math.min(gameState.maxCultivation, gameState.cultivation + cultivationGain);
+            gameState.hp = Math.max(0, gameState.hp - 1);
+            
+            addLog(`修炼获得${cultivationGain}点修为，当前修为: ${gameState.cultivation}/${gameState.maxCultivation}`, "info");
+            
+            if (gameState.cultivation >= gameState.maxCultivation) {
+                addLog("修为已满，可以尝试突破境界！", "success");
+            }
+            
+            updateStats();
+        }
+
+        // 自动修炼
+        function cultivateAuto(minutes) {
+            if (gameState.autoCultivateInterval) {
+                clearInterval(gameState.autoCultivateInterval);
+            }
+            
+            addLog(`开始自动修炼${minutes}分钟`, "info");
+            
+            const endTime = Date.now() + minutes * 60 * 1000;
+            let intervalCount = 0;
+            const maxIntervals = minutes * 12; // 每分钟12次，每5秒一次
+            
+            gameState.autoCultivateInterval = setInterval(() => {
+                if (gameState.hp <= 0) {
+                    addLog("血量不足，自动修炼停止", "error");
+                    clearInterval(gameState.autoCultivateInterval);
+                    return;
+                }
+                
+                cultivate();
+                intervalCount++;
+                
+                if (intervalCount >= maxIntervals || Date.now() >= endTime) {
+                    addLog(`自动修炼结束`, "info");
+                    clearInterval(gameState.autoCultivateInterval);
+                }
+            }, 5000); // 每5秒修炼一次
+        }
+
+        // 停止自动修炼
+        function stopAutoCultivate() {
+            if (gameState.autoCultivateInterval) {
+                clearInterval(gameState.autoCultivateInterval);
+                addLog("已停止自动修炼", "info");
+            }
+        }
+
+        // 选择难度
+        function selectDifficulty(difficulty) {
+            gameState.difficulty = difficulty;
+            document.querySelectorAll(".difficulty-btn").forEach(btn => btn.classList.remove("active"));
+            event.target.classList.add("active");
+            
+            // 更新显示的敌人
+            const enemyList = enemies[difficulty];
+            const randomEnemy = enemyList[Math.floor(Math.random() * enemyList.length)];
+            const enemyElement = document.getElementById("currentEnemy");
+            
+            enemyElement.innerHTML = `
+                <div class="enemy-name">${randomEnemy.name}</div>
+                <p>修为: ${randomEnemy.cultivation} | 血量: ${randomEnemy.hp} | 攻击: ${randomEnemy.attack}</p>
+                <div class="enemy-stats">
+                    <span>掉落修为: ${randomEnemy.rewardMin}-${randomEnemy.rewardMax}</span>
+                    <span>掉落灵石: ${randomEnemy.stones}</span>
+                </div>
+            `;
+            
+            addLog(`已切换到${getDifficultyName(difficulty)}难度`, "info");
+        }
+
+        // 获取难度名称
+        function getDifficultyName(difficulty) {
+            const names = {
+                easy: "简单",
+                medium: "中等",
+                hard: "困难",
+                extreme: "极难"
+            };
+            return names[difficulty] || difficulty;
+        }
+
+        // 战斗函数
+        function battle() {
+            if (gameState.hp <= 0) {
+                addLog("血量不足，无法战斗", "error");
+                return;
+            }
+            
+            const enemyList = enemies[gameState.difficulty];
+            const enemy = enemyList[Math.floor(Math.random() * enemyList.length)];
+            
+            addLog(`遭遇${enemy.name}，开始战斗！`, "warning");
+            
+            // 简化战斗逻辑
+            const playerDamage = Math.max(1, gameState.attack - enemy.defense);
+            const enemyDamage = Math.max(1, enemy.attack - gameState.defense);
+            
+            // 判断胜负
+            const playerWin = Math.random() > 0.3; // 70%胜率
+            
+            if (playerWin) {
+                const cultivationReward = Math.floor(Math.random() * (enemy.rewardMax - enemy.rewardMin + 1)) + enemy.rewardMin;
+                const stoneReward = enemy.stones;
+                
+                gameState.cultivation = Math.min(gameState.maxCultivation, gameState.cultivation + cultivationReward);
+                gameState.spiritStones += stoneReward;
+                gameState.hp = Math.max(0, gameState.hp - enemyDamage);
+                
+                addLog(`战胜${enemy.name}，获得${cultivationReward}修为和${stoneReward}灵石，受到${enemyDamage}点伤害`, "success");
+            } else {
+                // 战斗失败，掉两小层修为
+                let lostCultivation = Math.floor(gameState.maxCultivation * 0.1);
+                gameState.cultivation = Math.max(0, gameState.cultivation - lostCultivation);
+                gameState.hp = Math.max(0, gameState.hp - enemyDamage * 2);
+                
+                addLog(`不敌${enemy.name}，损失${lostCultivation}修为，受到${enemyDamage * 2}点伤害`, "error");
+                
+                // 如果修为减少，可能需要降低小境界
+                if (gameState.cultivation <= 0 && gameState.subRealmIndex > 0) {
+                    gameState.subRealmIndex--;
+                    gameState.subRealm = gameState.subRealms[gameState.subRealmIndex];
+                    gameState.cultivation = gameState.maxCultivation;
+                    addLog(`修为大损，境界跌落到${gameState.realm} ${gameState.subRealm}`, "error");
+                }
+            }
+            
+            updateStats();
+        }
+
+        // 对战玩家
+        function battlePlayer() {
+            if (gameState.hp <= 0) {
+                addLog("血量不足，无法战斗", "error");
+                return;
+            }
+            
+            // 模拟玩家数据
+            const playerLevels = ["炼气期", "筑基期", "金丹期", "元婴期"];
+            const randomPlayerLevel = playerLevels[Math.floor(Math.random() * playerLevels.length)];
+            const randomPlayerName = ["张三丰", "李逍遥", "赵灵儿", "林月如", "独孤求败"][Math.floor(Math.random() * 5)];
+            
+            addLog(`向玩家 ${randomPlayerName} (${randomPlayerLevel}) 发起挑战`, "warning");
+            
+            // 简化战斗逻辑
+            const playerWin = Math.random() > 0.5; // 50%胜率
+            
+            if (playerWin) {
+                const reward = 50;
+                gameState.spiritStones += reward;
+                addLog(`战胜玩家 ${randomPlayerName}，获得${reward}灵石`, "success");
+            } else {
+                const lostStones = Math.floor(gameState.spiritStones * 0.1);
+                gameState.spiritStones = Math.max(0, gameState.spiritStones - lostStones);
+                addLog(`不敌玩家 ${randomPlayerName}，损失${lostStones}灵石`, "error");
+            }
+            
+            updateStats();
+        }
+
+        // 对战特定玩家
+        function battleSpecificPlayer() {
+            const playerId = document.getElementById("playerBattleInput").value.trim();
+            if (!playerId) {
+                addLog("请输入玩家ID", "error");
+                return;
+            }
+            
+            if (gameState.hp <= 0) {
+                addLog("血量不足，无法战斗", "error");
+                return;
+            }
+            
+            addLog(`向玩家 ${playerId} 发起挑战`, "warning");
+            
+            // 模拟战斗
+            const playerWin = Math.random() > 0.5;
+            
+            if (playerWin) {
+                const reward = 100;
+                gameState.spiritStones += reward;
+                addLog(`战胜玩家 ${playerId}，获得${reward}灵石`, "success");
+            } else {
+                const lostStones = Math.floor(gameState.spiritStones * 0.15);
+                gameState.spiritStones = Math.max(0, gameState.spiritStones - lostStones);
+                addLog(`不敌玩家 ${playerId}，损失${lostStones}灵石`, "error");
+            }
+            
+            updateStats();
+        }
+
+        // 一键扫荡
+        function sweepEnemies() {
+            if (gameState.hp <= 0) {
+                addLog("血量不足，无法扫荡", "error");
+                return;
+            }
+            
+            addLog("开始一键扫荡敌人...", "info");
+            
+            let totalReward = 0;
+            let totalStones = 0;
+            let enemiesDefeated = 0;
+            
+            // 扫荡5个简单敌人
+            for (let i = 0; i < 5; i++) {
+                if (gameState.hp <= 0) break;
+                
+                const enemyList = enemies["easy"];
+                const enemy = enemyList[Math.floor(Math.random() * enemyList.length)];
+                
+                const cultivationReward = Math.floor(Math.random() * (enemy.rewardMax - enemy.rewardMin + 1)) + enemy.rewardMin;
+                const stoneReward = enemy.stones;
+                
+                gameState.cultivation = Math.min(gameState.maxCultivation, gameState.cultivation + cultivationReward);
+                gameState.spiritStones += stoneReward;
+                gameState.hp = Math.max(0, gameState.hp - Math.floor(enemy.attack * 0.5));
+                
+                totalReward += cultivationReward;
+                totalStones += stoneReward;
+                enemiesDefeated++;
+            }
+            
+            addLog(`扫荡完成，击败${enemiesDefeated}个敌人，获得${totalReward}修为和${totalStones}灵石`, "success");
+            updateStats();
+        }
+
+        // 尝试突破
+        function attemptBreakthrough() {
+            if (gameState.cultivation < gameState.maxCultivation) {
+                addLog(`修为不足，无法突破。需要${gameState.maxCultivation}点修为，当前只有${gameState.cultivation}点`, "error");
+                return;
+            }
+            
+            if (gameState.realmIndex >= gameState.realms.length - 1 && gameState.subRealmIndex >= 3) {
+                addLog("已到达最高境界，无法继续突破", "info");
+                return;
+            }
+            
+            // 判断是否有筑基丹
+            const hasBreakthroughPill = gameState.items.find(item => item.id === 3 && item.owned > 0);
+            const successRate = hasBreakthroughPill ? 0.9 : 0.7;
+            
+            if (Math.random() < successRate) {
+                // 突破成功
+                if (gameState.subRealmIndex < 3) {
+                    // 提升小境界
+                    gameState.subRealmIndex++;
+                    gameState.subRealm = gameState.subRealms[gameState.subRealmIndex];
+                } else {
+                    // 提升大境界
+                    gameState.realmIndex++;
+                    gameState.subRealmIndex = 0;
+                    gameState.realm = gameState.realms[gameState.realmIndex];
+                    gameState.subRealm = gameState.subRealms[gameState.subRealmIndex];
+                    
+                    // 境界提升，血量大幅增加
+                    const hpIncrease = 100 + gameState.realmIndex * 50;
+                    gameState.maxHp += hpIncrease;
+                    gameState.hp = gameState.maxHp;
+                    gameState.attack += 5 + gameState.realmIndex * 2;
+                    gameState.defense += 2 + gameState.realmIndex;
+                }
+                
+                // 如果有筑基丹且是突破筑基期，消耗一颗
+                if (hasBreakthroughPill && gameState.realm === "筑基期" && gameState.subRealm === "初期") {
+                    const pillItem = gameState.items.find(item => item.id === 3);
+                    if (pillItem) pillItem.owned--;
+                }
+                
+                // 重置修为
+                gameState.cultivation = 0;
+                gameState.maxCultivation = Math.floor(gameState.maxCultivation * 1.5);
+                
+                addLog(`突破成功！达到${gameState.realm} ${gameState.subRealm}，血量增加，属性提升`, "success");
+            } else {
+                // 突破失败
+                const lostCultivation = Math.floor(gameState.maxCultivation * 0.3);
+                gameState.cultivation = Math.max(0, gameState.cultivation - lostCultivation);
+                addLog(`突破失败，损失${lostCultivation}点修为`, "error");
+            }
+            
+            updateStats();
+            loadPlayerItems();
+        }
+
+        // 使用修炼丹药
+        function useCultivationItem() {
+            const cultivationItem = gameState.items.find(item => item.id === 2);
+            if (cultivationItem && cultivationItem.owned > 0) {
+                useItem(2);
+            } else {
+                addLog("没有可用的修炼丹药", "warning");
+            }
+        }
+
+        // 修改角色名称
+        function changePlayerName() {
+            const newName = document.getElementById("playerNameInput").value.trim();
+            if (newName && newName.length > 0 && newName.length <= 20) {
+                const oldName = gameState.playerName;
+                gameState.playerName = newName;
+                addLog(`角色名称从"${oldName}"修改为"${newName}"`, "success");
+                updateStats();
+            } else {
+                addLog("角色名称不能为空且不能超过20个字符", "error");
+            }
+        }
+
+        // 激活开发者模式
+        function activateDevMode() {
+            const devCode = document.getElementById("devCodeInput").value.trim();
+            if (devCode === "xiaoxi_mc@qq.com") {
+                gameState.isDeveloper = true;
+                gameState.realm = "星辉死神";
+                gameState.subRealm = "至高";
+                gameState.maxHp = 99999999;
+                gameState.hp = 99999999;
+                gameState.attack = 9999999;
+                gameState.defense = 9999999;
+                gameState.cultivation = 999999999;
+                gameState.maxCultivation = 999999999;
+                gameState.spiritStones = 999999999;
+                
+                document.getElementById("developerBadge").style.display = "inline-block";
+                addLog("开发者模式已激活！获得隐藏修为：星辉死神", "success");
+                updateStats();
+            } else {
+                addLog("开发者密钥错误", "error");
+            }
+        }
+
+        // 恢复血量
+        function heal() {
+            if (gameState.hp >= gameState.maxHp) {
+                addLog("血量已满，无需恢复", "info");
+                return;
+            }
+            
+            const healAmount = Math.min(50, gameState.maxHp - gameState.hp);
+            gameState.hp += healAmount;
+            addLog(`恢复了${healAmount}点血量`, "success");
+            updateStats();
+        }
+
+        // 领取每日奖励
+        function claimDailyReward() {
+            const rewardStones = 100;
+            const rewardCultivation = 50;
+            
+            gameState.spiritStones += rewardStones;
+            gameState.cultivation = Math.min(gameState.maxCultivation, gameState.cultivation + rewardCultivation);
+            
+            addLog(`领取每日奖励，获得${rewardStones}灵石和${rewardCultivation}修为`, "success");
+            updateStats();
+        }
+
+        // 初始化游戏
+        function initGame() {
+            updateStats();
+            loadShopItems();
+            loadPlayerItems();
+            selectDifficulty("easy");
+            
+            addLog("游戏初始化完成，祝你修仙顺利！", "info");
+            
+            // 设置初始敌人
+            const enemyList = enemies["easy"];
+            const randomEnemy = enemyList[Math.floor(Math.random() * enemyList.length)];
+            const enemyElement = document.getElementById("currentEnemy");
+            
+            enemyElement.innerHTML = `
+                <div class="enemy-name">${randomEnemy.name}</div>
+                <p>修为: ${randomEnemy.cultivation} | 血量: ${randomEnemy.hp} | 攻击: ${randomEnemy.attack}</p>
+                <div class="enemy-stats">
+                    <span>掉落修为: ${randomEnemy.rewardMin}-${randomEnemy.rewardMax}</span>
+                    <span>掉落灵石: ${randomEnemy.stones}</span>
+                </div>
+            `;
+        }
+
+        // 页面加载完成后初始化游戏
+        document.addEventListener("DOMContentLoaded", initGame);
+    </script>
+</body>
+</html>
